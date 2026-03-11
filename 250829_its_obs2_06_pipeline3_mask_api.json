@@ -1,0 +1,2465 @@
+{
+  "44": {
+    "inputs": {
+      "unet_name": "flux1-fill-dev.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "45": {
+    "inputs": {
+      "strength": 1,
+      "model": [
+        "44",
+        0
+      ]
+    },
+    "class_type": "DifferentialDiffusion",
+    "_meta": {
+      "title": "Differential Diffusion"
+    }
+  },
+  "47": {
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5/t5xxl_fp16.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader",
+    "_meta": {
+      "title": "DualCLIPLoader"
+    }
+  },
+  "48": {
+    "inputs": {
+      "text": "match light",
+      "clip": [
+        "47",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "49": {
+    "inputs": {
+      "guidance": 30,
+      "conditioning": [
+        "48",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance",
+    "_meta": {
+      "title": "FluxGuidance"
+    }
+  },
+  "50": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "47",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "51": {
+    "inputs": {
+      "noise_mask": false,
+      "positive": [
+        "49",
+        0
+      ],
+      "negative": [
+        "50",
+        0
+      ],
+      "vae": [
+        "60",
+        0
+      ],
+      "pixels": [
+        "113",
+        0
+      ],
+      "mask": [
+        "396",
+        0
+      ]
+    },
+    "class_type": "InpaintModelConditioning",
+    "_meta": {
+      "title": "InpaintModelConditioning"
+    }
+  },
+  "56": {
+    "inputs": {
+      "seed": 980524484897249,
+      "steps": 20,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "45",
+        0
+      ],
+      "positive": [
+        "51",
+        0
+      ],
+      "negative": [
+        "51",
+        1
+      ],
+      "latent_image": [
+        "147",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "58": {
+    "inputs": {
+      "samples": [
+        "56",
+        0
+      ],
+      "vae": [
+        "60",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "60": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "68": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "83",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Convert Image to Mask"
+    }
+  },
+  "73": {
+    "inputs": {
+      "width": 1920,
+      "height": 1080,
+      "upscale_method": "nearest-exact",
+      "keep_proportion": "crop",
+      "pad_color": "0, 0, 0",
+      "crop_position": "center",
+      "divisible_by": 2,
+      "device": "cpu",
+      "image": [
+        "275",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJv2",
+    "_meta": {
+      "title": "Resize Image v2"
+    }
+  },
+  "76": {
+    "inputs": {
+      "images": [
+        "83",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "83": {
+    "inputs": {
+      "padding_percent": [
+        "148",
+        0
+      ],
+      "image": [
+        "335",
+        0
+      ]
+    },
+    "class_type": "mask_cropper",
+    "_meta": {
+      "title": "Mask Cropper"
+    }
+  },
+  "89": {
+    "inputs": {
+      "value": "a*b",
+      "a": [
+        "101",
+        1
+      ],
+      "b": [
+        "327",
+        0
+      ]
+    },
+    "class_type": "SimpleMath+",
+    "_meta": {
+      "title": "🔧 Simple Math"
+    }
+  },
+  "100": {
+    "inputs": {
+      "width": [
+        "101",
+        0
+      ],
+      "height": [
+        "101",
+        1
+      ],
+      "position": "top-left",
+      "x_offset": [
+        "83",
+        2
+      ],
+      "y_offset": [
+        "83",
+        3
+      ],
+      "image": [
+        "73",
+        0
+      ]
+    },
+    "class_type": "ImageCrop+",
+    "_meta": {
+      "title": "🔧 Image Crop"
+    }
+  },
+  "101": {
+    "inputs": {
+      "image": [
+        "83",
+        0
+      ]
+    },
+    "class_type": "GetImageSize+",
+    "_meta": {
+      "title": "🔧 Get Image Size"
+    }
+  },
+  "106": {
+    "inputs": {
+      "images": [
+        "100",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "108": {
+    "inputs": {
+      "overlay_resize": "None",
+      "resize_method": "nearest-exact",
+      "rescale_factor": 1,
+      "width": 512,
+      "height": 512,
+      "x_offset": 0,
+      "y_offset": 0,
+      "rotation": 0,
+      "opacity": 50,
+      "base_image": [
+        "275",
+        0
+      ],
+      "overlay_image": [
+        "83",
+        1
+      ]
+    },
+    "class_type": "Image Overlay",
+    "_meta": {
+      "title": "Image Overlay"
+    }
+  },
+  "109": {
+    "inputs": {
+      "images": [
+        "108",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "113": {
+    "inputs": {
+      "width": [
+        "119",
+        0
+      ],
+      "height": [
+        "89",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "keep_proportion": "stretch",
+      "pad_color": "0, 0, 0",
+      "crop_position": "center",
+      "divisible_by": 2,
+      "device": "cpu",
+      "image": [
+        "370",
+        0
+      ],
+      "mask": [
+        "366",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJv2",
+    "_meta": {
+      "title": "Resize Image v2"
+    }
+  },
+  "114": {
+    "inputs": {
+      "mask": [
+        "113",
+        3
+      ]
+    },
+    "class_type": "MaskPreview+",
+    "_meta": {
+      "title": "🔧 Mask Preview"
+    }
+  },
+  "119": {
+    "inputs": {
+      "value": "a*b",
+      "a": [
+        "101",
+        0
+      ],
+      "b": [
+        "327",
+        0
+      ]
+    },
+    "class_type": "SimpleMath+",
+    "_meta": {
+      "title": "🔧 Simple Math"
+    }
+  },
+  "121": {
+    "inputs": {
+      "images": [
+        "113",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "125": {
+    "inputs": {
+      "overlay_resize": "Resize to width & heigth",
+      "resize_method": "nearest-exact",
+      "rescale_factor": 0.01,
+      "width": [
+        "135",
+        1
+      ],
+      "height": [
+        "135",
+        2
+      ],
+      "x_offset": [
+        "83",
+        2
+      ],
+      "y_offset": [
+        "83",
+        3
+      ],
+      "rotation": 0,
+      "opacity": 0,
+      "base_image": [
+        "275",
+        0
+      ],
+      "overlay_image": [
+        "135",
+        0
+      ],
+      "optional_mask": [
+        "311",
+        0
+      ]
+    },
+    "class_type": "Image Overlay",
+    "_meta": {
+      "title": "Image Overlay"
+    }
+  },
+  "134": {
+    "inputs": {
+      "images": [
+        "125",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "135": {
+    "inputs": {
+      "width": [
+        "101",
+        0
+      ],
+      "height": [
+        "101",
+        1
+      ],
+      "upscale_method": "nearest-exact",
+      "keep_proportion": "stretch",
+      "pad_color": "0, 0, 0",
+      "crop_position": "center",
+      "divisible_by": 2,
+      "device": "cpu",
+      "image": [
+        "322",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJv2",
+    "_meta": {
+      "title": "Resize Image v2"
+    }
+  },
+  "136": {
+    "inputs": {
+      "images": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "139": {
+    "inputs": {
+      "filename_prefix": [
+        "163",
+        0
+      ],
+      "images": [
+        "125",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "147": {
+    "inputs": {
+      "noise_seed": 357838617143304,
+      "noise_strength": 2,
+      "latent": [
+        "51",
+        2
+      ]
+    },
+    "class_type": "InjectLatentNoise+",
+    "_meta": {
+      "title": "🔧 Inject Latent Noise"
+    }
+  },
+  "148": {
+    "inputs": {
+      "value": 100
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int"
+    }
+  },
+  "153": {
+    "inputs": {
+      "text": "brown n0ta rock"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "154": {
+    "inputs": {
+      "text": "plain blue plastic n0ta box"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "155": {
+    "inputs": {
+      "text": "a cardboard box on the road"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "157": {
+    "inputs": {
+      "text": "/"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "162": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "163",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "163": {
+    "inputs": {
+      "inputcount": 6,
+      "delimiter": "",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "165",
+        0
+      ],
+      "string_2": [
+        "359",
+        0
+      ],
+      "string_3": [
+        "331",
+        0
+      ],
+      "string_4": [
+        "303",
+        1
+      ],
+      "string_5": [
+        "157",
+        0
+      ],
+      "string_6": [
+        "227",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "165": {
+    "inputs": {
+      "text": "output/250826itsObs2/draft"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "175": {
+    "inputs": {
+      "inputcount": 4,
+      "delimiter": "",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "178",
+        0
+      ],
+      "string_2": [
+        "302",
+        1
+      ],
+      "string_3": [
+        "265",
+        0
+      ],
+      "string_4": [
+        "358",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "176": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "178": {
+    "inputs": {
+      "text": "input/250826itsObs2/mask/loc_"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "182": {
+    "inputs": {
+      "text": "그대로 리턴"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "183": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "192",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "184": {
+    "inputs": {
+      "value": "a%b+1",
+      "a": [
+        "206",
+        0
+      ],
+      "b": [
+        "191",
+        0
+      ]
+    },
+    "class_type": "SimpleMath+",
+    "_meta": {
+      "title": "🔧 Simple Math"
+    }
+  },
+  "185": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 20,
+      "max_value": 24.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "186": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 17,
+      "max_value": 19.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "187": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 1.9,
+      "max_value": 16.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "188": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 38,
+      "max_value": 39.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "189": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 43,
+      "max_value": 44.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "190": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 49,
+      "max_value": 50.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "191": {
+    "inputs": {
+      "value": 80
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int"
+    }
+  },
+  "192": {
+    "inputs": {
+      "condition": [
+        "187",
+        0
+      ],
+      "if_true": [
+        "193",
+        0
+      ],
+      "if_false": [
+        "195",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "193": {
+    "inputs": {
+      "text": "2"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "194": {
+    "inputs": {
+      "text": "17"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "195": {
+    "inputs": {
+      "condition": [
+        "186",
+        0
+      ],
+      "if_true": [
+        "194",
+        0
+      ],
+      "if_false": [
+        "197",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "196": {
+    "inputs": {
+      "text": "20"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "197": {
+    "inputs": {
+      "condition": [
+        "185",
+        0
+      ],
+      "if_true": [
+        "196",
+        0
+      ],
+      "if_false": [
+        "199",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "198": {
+    "inputs": {
+      "text": "38\n"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "199": {
+    "inputs": {
+      "condition": [
+        "188",
+        0
+      ],
+      "if_true": [
+        "198",
+        0
+      ],
+      "if_false": [
+        "201",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "200": {
+    "inputs": {
+      "text": "43"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "201": {
+    "inputs": {
+      "condition": [
+        "189",
+        0
+      ],
+      "if_true": [
+        "200",
+        0
+      ],
+      "if_false": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "202": {
+    "inputs": {
+      "text": "49"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "203": {
+    "inputs": {
+      "condition": [
+        "190",
+        0
+      ],
+      "if_true": [
+        "202",
+        0
+      ],
+      "if_false": [
+        "211",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "204": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "205": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "187",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "206": {
+    "inputs": {
+      "value": 1393
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int"
+    }
+  },
+  "208": {
+    "inputs": {
+      "text": "\n2~16\n17~19\n20~24\n38~39\n43~44\n49~50\n61_62\n64~65\n66~67\n75~77\n"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "210": {
+    "inputs": {
+      "text": "61"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "211": {
+    "inputs": {
+      "condition": [
+        "212",
+        0
+      ],
+      "if_true": [
+        "210",
+        0
+      ],
+      "if_false": [
+        "214",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "212": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 61,
+      "max_value": 62.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "213": {
+    "inputs": {
+      "text": "64"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "214": {
+    "inputs": {
+      "condition": [
+        "215",
+        0
+      ],
+      "if_true": [
+        "213",
+        0
+      ],
+      "if_false": [
+        "217",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "215": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 64,
+      "max_value": 65.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "216": {
+    "inputs": {
+      "text": "66"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "217": {
+    "inputs": {
+      "condition": [
+        "218",
+        0
+      ],
+      "if_true": [
+        "216",
+        0
+      ],
+      "if_false": [
+        "220",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "218": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 66,
+      "max_value": 67.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "219": {
+    "inputs": {
+      "text": "75"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "220": {
+    "inputs": {
+      "condition": [
+        "221",
+        0
+      ],
+      "if_true": [
+        "219",
+        0
+      ],
+      "if_false": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: IfElse",
+    "_meta": {
+      "title": "if/else"
+    }
+  },
+  "221": {
+    "inputs": {
+      "value": [
+        "184",
+        0
+      ],
+      "min_value": 75,
+      "max_value": 77.1,
+      "include_min": false,
+      "include_max": true
+    },
+    "class_type": "Basic data handling: NumberInRange",
+    "_meta": {
+      "title": "in range"
+    }
+  },
+  "223": {
+    "inputs": {
+      "text": "\n2~16\n17~19\n20~24\n38~39\n43~44\n49~50\n61_62\n64~65\n66~67\n75~77\n"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "226": {
+    "inputs": {
+      "text": "rock"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "227": {
+    "inputs": {
+      "text": "postbox"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "228": {
+    "inputs": {
+      "text": "bluebox"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "236": {
+    "inputs": {
+      "switch_condition": [
+        "227",
+        0
+      ],
+      "case_1": "rock",
+      "case_2": "postbox",
+      "case_3": "bluebox",
+      "input_default": [
+        "227",
+        0
+      ],
+      "input_1": [
+        "153",
+        0
+      ],
+      "input_2": [
+        "155",
+        0
+      ],
+      "input_3": [
+        "154",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: SwitchCase",
+    "_meta": {
+      "title": "LayerUtility: Switch Case"
+    }
+  },
+  "237": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "236",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "241": {
+    "inputs": {
+      "text": ".safetensors"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "245": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "276",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "252": {
+    "inputs": {
+      "text": "input/250826itsObs2/fin_angle_crop/bg_"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "255": {
+    "inputs": {
+      "inputcount": 3,
+      "delimiter": "",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "252",
+        0
+      ],
+      "string_2": [
+        "270",
+        1
+      ],
+      "string_3": [
+        "274",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "264": {
+    "inputs": {
+      "images": [
+        "335",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "265": {
+    "inputs": {
+      "text": "/"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "266": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "255",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "270": {
+    "inputs": {
+      "int_value": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: Integer",
+    "_meta": {
+      "title": "LayerUtility: Integer"
+    }
+  },
+  "271": {
+    "inputs": {
+      "images": [
+        "275",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "274": {
+    "inputs": {
+      "text": ".png"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "275": {
+    "inputs": {
+      "image": [
+        "255",
+        0
+      ],
+      "custom_width": 0,
+      "custom_height": 0
+    },
+    "class_type": "VHS_LoadImagePath",
+    "_meta": {
+      "title": "Load Image (Path) 🎥🅥🅗🅢"
+    }
+  },
+  "276": {
+    "inputs": {
+      "inputcount": 2,
+      "delimiter": "",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "227",
+        0
+      ],
+      "string_2": [
+        "241",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "278": {
+    "inputs": {
+      "inputcount": 2,
+      "delimiter": "",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "163",
+        0
+      ],
+      "string_2": [
+        "281",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "279": {
+    "inputs": {
+      "filename_prefix": [
+        "278",
+        0
+      ],
+      "images": [
+        "335",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "281": {
+    "inputs": {
+      "text": "_mask"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "288": {
+    "inputs": {
+      "images": [
+        "135",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "289": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "270",
+        1
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "291": {
+    "inputs": {
+      "mask": [
+        "68",
+        0
+      ]
+    },
+    "class_type": "MaskPreview+",
+    "_meta": {
+      "title": "🔧 Mask Preview"
+    }
+  },
+  "297": {
+    "inputs": {
+      "mask": [
+        "68",
+        0
+      ]
+    },
+    "class_type": "MaskPreview+",
+    "_meta": {
+      "title": "🔧 Mask Preview"
+    }
+  },
+  "298": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "192",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "299": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "227",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "302": {
+    "inputs": {
+      "int_value": [
+        "192",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: Integer",
+    "_meta": {
+      "title": "LayerUtility: Integer"
+    }
+  },
+  "303": {
+    "inputs": {
+      "int_value": [
+        "192",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: Integer",
+    "_meta": {
+      "title": "LayerUtility: Integer"
+    }
+  },
+  "304": {
+    "inputs": {
+      "image": "overlay_mask.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "306": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "304",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Convert Image to Mask"
+    }
+  },
+  "311": {
+    "inputs": {
+      "mask": [
+        "306",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "InvertMask"
+    }
+  },
+  "312": {
+    "inputs": {
+      "tile_size": 0,
+      "image": "none",
+      "latent": [
+        "147",
+        0
+      ],
+      "vae": [
+        "60",
+        0
+      ]
+    },
+    "class_type": "ImagePreviewFromLatent+",
+    "_meta": {
+      "title": "🔧 Image Preview From Latent"
+    }
+  },
+  "313": {
+    "inputs": {
+      "images": [
+        "312",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "314": {
+    "inputs": {
+      "tile_size": 0,
+      "image": "none",
+      "latent": [
+        "51",
+        2
+      ],
+      "vae": [
+        "60",
+        0
+      ]
+    },
+    "class_type": "ImagePreviewFromLatent+",
+    "_meta": {
+      "title": "🔧 Image Preview From Latent"
+    }
+  },
+  "315": {
+    "inputs": {
+      "images": [
+        "314",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "317": {
+    "inputs": {
+      "tile_size": 0,
+      "image": "none",
+      "latent": [
+        "56",
+        0
+      ],
+      "vae": [
+        "60",
+        0
+      ]
+    },
+    "class_type": "ImagePreviewFromLatent+",
+    "_meta": {
+      "title": "🔧 Image Preview From Latent"
+    }
+  },
+  "318": {
+    "inputs": {
+      "images": [
+        "317",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "320": {
+    "inputs": {
+      "blur_radius": 2,
+      "sigma": 1,
+      "image": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "ImageBlur",
+    "_meta": {
+      "title": "ImageBlur"
+    }
+  },
+  "321": {
+    "inputs": {
+      "images": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "322": {
+    "inputs": {
+      "noise_scale": 10,
+      "blend_opacity": 5,
+      "image": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "NoisePlusBlend",
+    "_meta": {
+      "title": "Noise Plus Blend"
+    }
+  },
+  "323": {
+    "inputs": {
+      "images": [
+        "322",
+        1
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "324": {
+    "inputs": {
+      "images": [
+        "322",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "326": {
+    "inputs": {
+      "value": 1000
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int"
+    }
+  },
+  "327": {
+    "inputs": {
+      "value": "a/b",
+      "a": [
+        "326",
+        0
+      ],
+      "b": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "SimpleMath+",
+    "_meta": {
+      "title": "🔧 Simple Math"
+    }
+  },
+  "331": {
+    "inputs": {
+      "text": "/bg_"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "333": {
+    "inputs": {
+      "zero_count": 5,
+      "num_as_int": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "zero_padding",
+    "_meta": {
+      "title": "Text Zero Padding"
+    }
+  },
+  "335": {
+    "inputs": {
+      "path": [
+        "337",
+        0
+      ]
+    },
+    "class_type": "Basic data handling: PathLoadImageRGB",
+    "_meta": {
+      "title": "load IMAGE from file (RGB)"
+    }
+  },
+  "336": {
+    "inputs": {
+      "images": [
+        "335",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "337": {
+    "inputs": {
+      "inputcount": 6,
+      "delimiter": "",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "175",
+        0
+      ],
+      "string_2": [
+        "339",
+        0
+      ],
+      "string_3": [
+        "344",
+        1
+      ],
+      "string_4": [
+        "338",
+        0
+      ],
+      "string_5": [
+        "333",
+        0
+      ],
+      "string_6": [
+        "345",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "338": {
+    "inputs": {
+      "text": "_"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "339": {
+    "inputs": {
+      "text": "/bg_"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "341": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "337",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "342": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "344": {
+    "inputs": {
+      "int_value": [
+        "192",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: Integer",
+    "_meta": {
+      "title": "LayerUtility: Integer"
+    }
+  },
+  "345": {
+    "inputs": {
+      "text": ".png"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "346": {
+    "inputs": {
+      "min_val": 0,
+      "max_val": 1500
+    },
+    "class_type": "SystemRandomInt",
+    "_meta": {
+      "title": "System Random Int"
+    }
+  },
+  "347": {
+    "inputs": {
+      "console": false,
+      "display": true,
+      "prefix": "",
+      "any_value": [
+        "346",
+        0
+      ]
+    },
+    "class_type": "Show any [Crystools]",
+    "_meta": {
+      "title": "🪛 Show any value to console/display"
+    }
+  },
+  "351": {
+    "inputs": {
+      "inputcount": 2,
+      "delimiter": " ",
+      "return_list": false,
+      "Update inputs": null,
+      "string_1": [
+        "163",
+        0
+      ],
+      "string_2": [
+        "352",
+        0
+      ]
+    },
+    "class_type": "JoinStringMulti",
+    "_meta": {
+      "title": "Join String Multi"
+    }
+  },
+  "352": {
+    "inputs": {
+      "text": "_patch"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "353": {
+    "inputs": {
+      "filename_prefix": [
+        "351",
+        0
+      ],
+      "images": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "354": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_arpdt_00019_.png&type=temp&subfolder=&rand=0.7435475957450552"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_arpdt_00020_.png&type=temp&subfolder=&rand=0.8289108306952776"
+          }
+        ]
+      },
+      "image_a": [
+        "125",
+        0
+      ],
+      "image_b": [
+        "335",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Image Comparer (rgthree)"
+    }
+  },
+  "358": {
+    "inputs": {
+      "text": "postbox"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "359": {
+    "inputs": {
+      "text": "9_mask"
+    },
+    "class_type": "Text Multiline",
+    "_meta": {
+      "title": "Text Multiline"
+    }
+  },
+  "361": {
+    "inputs": {
+      "image": "postbox_plain_1_00007 (1).png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "362": {
+    "inputs": {
+      "width": [
+        "101",
+        0
+      ],
+      "height": [
+        "101",
+        1
+      ],
+      "upscale_method": "nearest-exact",
+      "keep_proportion": "stretch",
+      "pad_color": "155,0,0",
+      "crop_position": "center",
+      "divisible_by": 2,
+      "device": "cpu",
+      "image": [
+        "367",
+        0
+      ],
+      "mask": [
+        "383",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJv2",
+    "_meta": {
+      "title": "Resize Image v2"
+    }
+  },
+  "365": {
+    "inputs": {
+      "image": "postbox_plain_1_00007.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "366": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "378",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Convert Image to Mask"
+    }
+  },
+  "367": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "mirror": "None",
+      "scale": 0.5,
+      "aspect_ratio": 1,
+      "rotate": 0,
+      "transform_method": "lanczos",
+      "anti_aliasing": 16,
+      "image": [
+        "365",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: LayerImageTransform",
+    "_meta": {
+      "title": "LayerUtility: LayerImageTransform"
+    }
+  },
+  "368": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "mirror": "None",
+      "scale": 0.5,
+      "aspect_ratio": 1,
+      "rotate": 0,
+      "transform_method": "lanczos",
+      "anti_aliasing": 16,
+      "image": [
+        "361",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: LayerImageTransform",
+    "_meta": {
+      "title": "LayerUtility: LayerImageTransform"
+    }
+  },
+  "370": {
+    "inputs": {
+      "overlay_resize": "Fit",
+      "resize_method": "nearest-exact",
+      "rescale_factor": 1,
+      "width": 512,
+      "height": 512,
+      "x_offset": 0,
+      "y_offset": 0,
+      "rotation": 0,
+      "opacity": 0,
+      "base_image": [
+        "100",
+        0
+      ],
+      "overlay_image": [
+        "362",
+        0
+      ],
+      "optional_mask": [
+        "375",
+        0
+      ]
+    },
+    "class_type": "Image Overlay",
+    "_meta": {
+      "title": "Image Overlay"
+    }
+  },
+  "371": {
+    "inputs": {
+      "mask": [
+        "362",
+        3
+      ]
+    },
+    "class_type": "MaskPreview+",
+    "_meta": {
+      "title": "🔧 Mask Preview"
+    }
+  },
+  "373": {
+    "inputs": {
+      "images": [
+        "370",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "375": {
+    "inputs": {
+      "mask": [
+        "362",
+        3
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "InvertMask"
+    }
+  },
+  "376": {
+    "inputs": {
+      "mode": "difference",
+      "blend_percentage": 1,
+      "image_a": [
+        "380",
+        0
+      ],
+      "image_b": [
+        "368",
+        0
+      ]
+    },
+    "class_type": "Image Blending Mode",
+    "_meta": {
+      "title": "Image Blending Mode"
+    }
+  },
+  "378": {
+    "inputs": {
+      "blur": 15,
+      "image": [
+        "376",
+        0
+      ]
+    },
+    "class_type": "LayerFilter: GaussianBlurV2",
+    "_meta": {
+      "title": "LayerFilter: Gaussian Blur V2"
+    }
+  },
+  "379": {
+    "inputs": {
+      "images": [
+        "380",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "380": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "mirror": "None",
+      "scale": 1.3,
+      "aspect_ratio": 1,
+      "rotate": 0,
+      "transform_method": "lanczos",
+      "anti_aliasing": 16,
+      "image": [
+        "368",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: LayerImageTransform",
+    "_meta": {
+      "title": "LayerUtility: LayerImageTransform"
+    }
+  },
+  "381": {
+    "inputs": {
+      "images": [
+        "378",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "383": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "368",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Convert Image to Mask"
+    }
+  },
+  "385": {
+    "inputs": {
+      "image": "overlay_mask.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "389": {
+    "inputs": {
+      "mask": [
+        "396",
+        0
+      ]
+    },
+    "class_type": "MaskPreview+",
+    "_meta": {
+      "title": "🔧 Mask Preview"
+    }
+  },
+  "393": {
+    "inputs": {
+      "mode": "add",
+      "blend_percentage": 0.5,
+      "image_a": [
+        "395",
+        0
+      ],
+      "image_b": [
+        "398",
+        0
+      ]
+    },
+    "class_type": "Image Blending Mode",
+    "_meta": {
+      "title": "Image Blending Mode"
+    }
+  },
+  "394": {
+    "inputs": {
+      "channel": "red"
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Convert Image to Mask"
+    }
+  },
+  "395": {
+    "inputs": {
+      "mask": [
+        "113",
+        3
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "Convert Mask to Image"
+    }
+  },
+  "396": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "393",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Convert Image to Mask"
+    }
+  },
+  "398": {
+    "inputs": {
+      "width": [
+        "113",
+        1
+      ],
+      "height": [
+        "113",
+        2
+      ],
+      "upscale_method": "nearest-exact",
+      "keep_proportion": "stretch",
+      "pad_color": "0, 0, 0",
+      "crop_position": "center",
+      "divisible_by": 2,
+      "device": "cpu",
+      "image": [
+        "385",
+        0
+      ]
+    },
+    "class_type": "ImageResizeKJv2",
+    "_meta": {
+      "title": "Resize Image v2"
+    }
+  },
+  "399": {
+    "inputs": {
+      "images": [
+        "398",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  }
+}
